@@ -1,0 +1,63 @@
+<div class="mb-14 mt-2 text-center">
+  <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+    Nuestros Productos del Río Magdalena
+  </h1>
+</div>
+<div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+  @for (product of displayedProducts(); track product.id) {
+    <app-product-card [product]="product"></app-product-card>
+  } @empty {
+    <div class="my-16">
+      <p class="text-gray-600">Sin productos actualmente.</p>
+    </div>
+  }
+</div>
+<!-- Pagination -->
+@if (pages().length) {
+  <div class="flex justify-center items-center gap-2 my-12">
+    <!-- Previous Button -->
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage() === 1"
+      [attr.aria-label]="'Página anterior'"
+      class="cursor-pointer flex items-center justify-center size-9 rounded-full transition text-primary not-disabled:hover:bg-gray-200 not-disabled:active:bg-gray-300 disabled:opacity-30 disabled:cursor-auto"
+    >
+      <app-svg-icon icon="chevron_left" size="22px"></app-svg-icon>
+    </button>
+
+    <!-- Page Numbers -->
+    @for (page of pages(); track $index) {
+      @if (page === '...') {
+        <span
+          class="flex items-center justify-center size-9 rounded-full text-gray-900 select-none"
+        >
+          ...
+        </span>
+      } @else {
+        <button
+          (click)="goToPage(+page)"
+          [class.bg-accent]="currentPage() === page"
+          [class.text-white]="currentPage() === page"
+          [class.bg-gray-100]="currentPage() !== page"
+          [class.text-gray-500]="currentPage() !== page"
+          [class.hover:bg-gray-200]="currentPage() !== page"
+          [class.active:bg-gray-300]="currentPage() !== page"
+          [attr.aria-label]="'Página ' + page"
+          class="cursor-pointer flex items-center justify-center size-9 rounded-full font-medium transition"
+        >
+          {{ page }}
+        </button>
+      }
+    }
+
+    <!-- Next Button -->
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage() === totalPages()"
+      [attr.aria-label]="'Página siguiente'"
+      class="cursor-pointer flex items-center justify-center size-9 rounded-full transition text-primary not-disabled:hover:bg-gray-200 not-disabled:active:bg-gray-300 disabled:opacity-30 disabled:cursor-auto"
+    >
+      <app-svg-icon icon="chevron_right" size="22px"></app-svg-icon>
+    </button>
+  </div>
+}

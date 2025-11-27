@@ -1,0 +1,117 @@
+<div class="max-w-7xl mx-auto mb-16">
+  @if (product()) {
+    <article>
+      <div
+        class="w-full h-[300px] md:h-[450px] bg-cover bg-center rounded-xl shadow-lg"
+        [style.background-image]="
+          'url(' + (product()!.images[0].src || 'https://placehold.co/600x400') + ')'
+        "
+      ></div>
+      <div class="mt-8">
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-text-light">
+          {{ product()!.title }}
+        </h1>
+        <p class="mt-2 text-xl text-text-secondary-light font-body">
+          {{ product()!.subTitle }}
+        </p>
+      </div>
+      <hr class="my-8 border-slate-200" />
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-2xl font-bold text-text-light mb-4">
+            Descripción del Producto
+          </h2>
+          <div class="space-y-4 text-text-secondary-light font-body text-lg">
+            @for (description of product()!.description; track description) {
+              <p [innerHTML]="formatearTexto(description)"></p>
+            }
+          </div>
+        </div>
+        <div class="lg:col-span-1 bg-sand/50 p-6 rounded-lg border border-slate-200">
+          <h3 class="font-display text-lg font-bold text-text-light mb-4">
+            Detalles y Disponibilidad
+          </h3>
+          <ul class="space-y-3 text-text-secondary-light font-body">
+            <li class="flex items-center gap-3">
+              <app-svg-icon icon="scale" size="32px" class="text-primary"></app-svg-icon>
+              <span
+                ><span class="font-semibold text-text-light">Peso Promedio:</span>
+                {{ productWeight.get(product()!.averageWeight) }}</span
+              >
+            </li>
+            <li class="flex items-center gap-3">
+              <app-svg-icon icon="calendar_month" size="32px" class="text-primary"></app-svg-icon>
+              <span
+                ><span class="font-semibold text-text-light">Temporada:</span>
+                {{ productSeason.get(product()!.season) }}</span
+              >
+            </li>
+            <li class="flex items-center gap-3">
+              <app-svg-icon icon="restaurant_menu" size="32px" class="text-primary"></app-svg-icon>
+              <span
+                ><span class="font-semibold text-text-light">Preparación:</span>
+                {{ product()!.preparations?.join(', ') }}
+              </span>
+            </li>
+            <li class="flex items-center gap-3">
+              <app-svg-icon icon="payments" size="32px" class="text-primary"></app-svg-icon>
+              <span
+                ><span class="font-semibold text-text-light">Precio:</span> ${{ product()!.price }}/
+                kg</span
+              >
+            </li>
+            <li class="flex items-center gap-3">
+              <app-svg-icon icon="check_circle" size="32px" class="text-primary"></app-svg-icon>
+              <span
+                ><span class="font-semibold text-green-600">
+                  {{ productStatus.get(product()!.status) }}</span
+                ></span
+              >
+            </li>
+          </ul>
+          <a
+            class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
+            href="https://wa.me/573000000000?text=Hola,%20estoy%20interesado%20en%20comprar%20Bagre%20de%20Río"
+            target="_blank"
+          >
+            <app-svg-icon icon="whatsapp" size="20px" viewBox="simpleIcons"></app-svg-icon>
+            <span>Pedir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      @if (product()!.images.length > 1) {
+        <div class="mt-12">
+          <h2 class="font-display text-2xl font-bold text-text-light mb-4">Galería de Imágenes</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            @for (image of product()!.images; track image) {
+              <div class="aspect-w-1 aspect-h-1">
+                <img
+                  [alt]="image.ariaLabel"
+                  class="w-full h-full object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
+                  [src]="image.src"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      }
+      @if (product()!.recipes!.length > 0) {
+        <div class="mt-12 bg-white p-8 rounded-lg border border-slate-200 shadow-sm">
+          <h2 class="font-display text-2xl font-bold text-text-light mb-4">Recetas Sugeridas</h2>
+          <div class="space-y-6">
+            @for (recipe of product()!.recipes; track recipe) {
+              <div>
+                <h3 class="font-display text-xl font-semibold text-primary-dark">
+                  {{ recipe.title }}
+                </h3>
+                <p class="mt-2 text-text-secondary-light font-body" [innerHTML]="formatearTexto(recipe.summary)"></p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </article>
+  } @else {
+    <p class="text-center text-gray-500">Cargando producto...</p>
+  }
+</div>

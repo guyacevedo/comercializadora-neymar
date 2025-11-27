@@ -28,7 +28,7 @@ export const APP_SHARED_INFO = {
     {
       title: 'Productos',
       ariaLabel: 'Abrir Sección de Productos',
-      href: '/info/productos',
+      href: '/productos',
     },
     {
       title: 'Servicios',
