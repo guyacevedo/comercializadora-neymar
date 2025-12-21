@@ -19,6 +19,18 @@ export const routes: Routes = [
       },
     ],
   },
+   // About (/nosotos)
+  {
+    path: 'nosotros',
+    component: MainLayoutComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () =>
+          import('./features/about/about.routes').then((m) => m.ABOUT_ROUTES),
+      },
+    ],
+  },
    // Products (/productos)
   {
     path: 'productos',

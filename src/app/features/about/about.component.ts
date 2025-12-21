@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
-import { ICON_PATHS } from '../../../../shared/icons/icon-paths';
+import { ICON_PATHS } from '../../shared/icons/icon-paths';
+import { SvgIconComponent } from '../../shared/icons/svg-icon.component';
+
 
 export interface Item {
   icon: keyof typeof ICON_PATHS;
@@ -9,12 +10,12 @@ export interface Item {
 }
 
 @Component({
-  selector: 'app-about-page',
+  selector: 'app-about',
   imports: [SvgIconComponent],
-  templateUrl: './about-page.component.html',
+  templateUrl: './about.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AboutPageComponent {
+export class AboutComponent {
   readonly image = {
     src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZ--6zdY_TbsbtyyFPyLvABh1vAqzoxfH337OfjNjf722Zo7cS1vqvZ7ir60imbkFKXIAoaJKk1G-YQzEEkpcad-Q3ChCC9H2YtXvcwfFvAuP3CTuZIAbN1f5jJQJ9i2rTIPwLm2g1HQQuD_9r4hjppvfrdS_9inMfyvA-38PqafTakwXlxlNqImjOhkcFrdkPVjmJz_M93Vm7mMvJl6O3KKwuU_jrxBsTpzNhMRJ_i_PAHbNHZLbn9vwXzFBTq8_lOvuRMuB_5hU',
     ariaLabel: 'Pescadores en el Río Magdalena, reflejando la esencia de Pesquera NEYMAR',
