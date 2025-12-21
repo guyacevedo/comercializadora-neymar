@@ -4,6 +4,6 @@ export const LANDING_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./pages/home-page/home-page.component').then((m) => m.HomePageComponent),
+      import('./landing.component').then((m) => m.LandingComponent),
   }
 ];
