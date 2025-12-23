@@ -43,6 +43,18 @@ export const routes: Routes = [
       },
     ],
   },
+    // news (/novedades)
+  {
+    path: 'novedades',
+    component: MainLayoutComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () =>
+          import('./features/news/news.routes').then((m) => m.NEWS_ROUTES),
+      },
+    ],
+  },
   // Not Found Page
   {
     path: '**',

@@ -38,7 +38,7 @@ export const APP_SHARED_INFO = {
     {
       title: 'Novedades',
       ariaLabel: 'Abrir Sección de Novedades',
-      href: '/info/novedades',
+      href: '/novedades',
     },
   ],
 };
